@@ -33,7 +33,7 @@ async function inicializarBaseDatos() {
       ALTER TABLE erp_laboratorios ADD COLUMN IF NOT EXISTS updated_by INTEGER;
       ALTER TABLE erp_laboratorios ADD COLUMN IF NOT EXISTS updated_by_nombre VARCHAR(150);
       ALTER TABLE erp_laboratorios ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP;
-      UPDATE configuracion_sistema SET tolerancia_dias_retraso = 1 WHERE id = 1 AND tolerancia_dias_retraso = 0;
+      UPDATE configuracion_sistema SET tolerancia_dias_retraso = 0 WHERE id = 1 AND tolerancia_dias_retraso = 1;
       UPDATE configuracion_sistema SET tolerancia_precio_pct = 2.00 WHERE id = 1 AND tolerancia_precio_pct = 0.00;
     `);
   } catch (_e) {

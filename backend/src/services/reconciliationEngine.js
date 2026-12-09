@@ -33,7 +33,7 @@ function normalizarFechaMedianoche(fechaInput) {
 
 function conciliarOrdenCompra(oc, ingreso = null, config = {}, ahora = new Date(), plazoDiasLab = null) {
   const toleranciaPrecioPct = Math.max(0, Number(config.tolerancia_precio_pct !== undefined ? config.tolerancia_precio_pct : 2));
-  const toleranciaDiasRetraso = Math.max(0, Number(config.tolerancia_dias_retraso !== undefined ? config.tolerancia_dias_retraso : 1));
+  const toleranciaDiasRetraso = Math.max(0, Number(config.tolerancia_dias_retraso !== undefined ? config.tolerancia_dias_retraso : 0));
   const msDia = 24 * 60 * 60 * 1000;
 
   const incidencias = [];
