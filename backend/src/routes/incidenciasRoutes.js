@@ -51,12 +51,13 @@ router.get('/', autenticarJWT, async (req, res, next) => {
       );
     }
 
+    const activas = rows.filter(i => ['ABIERTA', 'EN_GESTION', 'PENDIENTE_RECOJO'].includes(i.estado_gestion));
     const resumenTipos = {
-      total: rows.length,
-      activas: rows.filter(i => ['ABIERTA', 'EN_GESTION', 'PENDIENTE_RECOJO'].includes(i.estado_gestion)).length,
-      ENTREGA_INCOMPLETA: rows.filter(i => i.tipo_incidencia === 'ENTREGA_INCOMPLETA').length,
-      PRODUCTO_INMOVILIZADO_PRECIO: rows.filter(i => i.tipo_incidencia === 'PRODUCTO_INMOVILIZADO_PRECIO').length,
-      RETRASO_ENTREGA: rows.filter(i => i.tipo_incidencia === 'RETRASO_ENTREGA').length
+      total: activas.length,
+      activas: activas.length,
+      ENTREGA_INCOMPLETA: activas.filter(i => i.tipo_incidencia === 'ENTREGA_INCOMPLETA').length,
+      PRODUCTO_INMOVILIZADO_PRECIO: activas.filter(i => i.tipo_incidencia === 'PRODUCTO_INMOVILIZADO_PRECIO').length,
+      RETRASO_ENTREGA: activas.filter(i => i.tipo_incidencia === 'RETRASO_ENTREGA').length
     };
 
     res.json({
